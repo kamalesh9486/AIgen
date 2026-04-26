@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Dark Mode (default) */
+  --surface:           #0b1326;
+  --surface-low:       #0e192e;
+  --surface-mid:       #131e35;
+  --surface-high:      #18243d;
+  --surface-highest:   #1e2c48;
+
+  --on-surface:        #d8e2f8;
+  --on-surface-dim:    #7d8ba8;
+  --on-surface-bright: #eef2ff;
+
+  --primary:           #ccbdff;
+  --primary-dim:       #a08de0;
+  --primary-container: #3d3460;
+
+  --secondary:         #00e5ff;
+  --secondary-dim:     #00b3cc;
+  --secondary-container: #00383f;
+
+  --error:             #f48fb1;
+  --error-container:   rgba(244, 67, 54, 0.12);
+
+  --outline-ghost:     rgba(204, 189, 255, 0.12);
+  --outline-active:    rgba(204, 189, 255, 0.7);
+
+  --glass-bg:          rgba(19, 30, 53, 0.72);
+  --glass-blur:        40px;
+
+  --shadow-ambient:    0 4px 60px -10px rgba(0, 0, 0, 0.55);
+
+  --gradient-action:       linear-gradient(135deg, #ccbdff 0%, #564a83 100%);
+  --gradient-action-hover: linear-gradient(135deg, #d8ccff 0%, #6a5a9a 100%);
+  --glow-primary:          0 0 32px rgba(204, 189, 255, 0.22);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'JetBrains Mono', 'Cascadia Code', monospace;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.5rem;
+  --radius-xl: 3rem;
+}
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: rgba(204, 189, 255, 0.25);
+  color: var(--on-surface-bright);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-mid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-highest);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-container);
+}

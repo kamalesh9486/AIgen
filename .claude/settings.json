@@ -3,7 +3,7 @@
     "allow": [
       "Bash(mkdir:*)",
       "Bash(uv:*)",
-      "Bash(/Users/wesam/.local/bin/uv:*)",
+     
       "Bash(find:*)",
       "Bash(mv:*)",
       "Bash(grep:*)",
@@ -18,62 +18,4 @@
       "mcp__playwright__browser_resize"
     ],
     "deny": []
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/wesam/.local/bin/uv run .claude/hooks/pre_tool_use.py"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/wesam/.local/bin/uv run .claude/hooks/post_tool_use.py"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/wesam/.local/bin/uv run .claude/hooks/notification.py --notify"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/wesam/.local/bin/uv run .claude/hooks/stop.py --chat"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/wesam/.local/bin/uv run .claude/hooks/subagent_stop.py"
-          }
-        ]
-      }
-    ]
-  }
-}
+  }}

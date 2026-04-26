@@ -1,0 +1,419 @@
+/* ============================================================
+   ArchitecturePage — Solution Architecture Generator
+   ============================================================ */
+
+/* ── Back button hover (arch accent) ─────────────────────── */
+.arch-page .tc-back-btn:hover { color: #22c55e; border-color: rgba(34,197,94,0.25); }
+
+/* ── Brand / header overrides ─────────────────────────────── */
+.arch-brand-icon {
+  background: linear-gradient(135deg, #0f4024, #1a6b3a);
+  color: #d4f5e2;
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.arch-badge { background: rgba(15,64,36,0.18); color: #4ade80; border: 1px solid rgba(15,64,36,0.35); }
+.arch-badge-dot { background: #22c55e !important; }
+
+/* ── Generate button override ─────────────────────────────── */
+.arch-generate-btn {
+  background: linear-gradient(135deg, #0f4024, #1a6b3a) !important;
+  box-shadow: 0 0 28px rgba(15,64,36,0.25) !important;
+}
+
+.arch-generate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0c3520, #16593a) !important;
+}
+
+.arch-export-btn {
+  background: linear-gradient(135deg, #0f4024, #1a6b3a) !important;
+  font-size: 0.875rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  align-self: flex-start;
+  box-shadow: 0 0 28px rgba(15,64,36,0.25) !important;
+}
+
+.arch-export-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0c3520, #16593a) !important;
+}
+
+/* ── Loading ring override ────────────────────────────────── */
+.arch-ring { border-color: rgba(15,64,36,0.15) !important; border-top-color: #22c55e !important; }
+.arch-core { background: radial-gradient(circle at 40% 35%, #22c55e, #0f4024) !important; }
+
+/* ── Empty state glyph ────────────────────────────────────── */
+.arch-glyph { font-size: 2.75rem; color: #22c55e; opacity: 0.3; }
+
+/* ── Result container ─────────────────────────────────────── */
+.arch-result {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 0.25rem;
+}
+
+.arch-result-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.arch-result-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--on-surface-bright);
+  letter-spacing: -0.03em;
+  margin: 0 0 0.4rem;
+  line-height: 1.2;
+}
+
+.arch-result-summary {
+  font-size: 0.875rem;
+  color: var(--on-surface-dim);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Sections ─────────────────────────────────────────────── */
+.arch-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.arch-section-title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--on-surface-bright);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arch-count {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--on-surface-dim);
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--surface-high);
+  padding: 0.1rem 0.45rem;
+  border-radius: 2rem;
+}
+
+/* ── Layered diagram preview ──────────────────────────────── */
+.arch-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--outline-ghost);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.arch-layer {
+  padding: 0.65rem 0.875rem;
+  border-bottom: 1px solid var(--outline-ghost);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.arch-layer:last-child {
+  border-bottom: none;
+}
+
+/* Per-layer background tints matching PPTX palette */
+.arch-layer-0 { background: #dbeafe22; }
+.arch-layer-1 { background: #dcfce722; }
+.arch-layer-2 { background: #fef9c322; }
+.arch-layer-3 { background: #fce7f322; }
+.arch-layer-4 { background: #ede9fe22; }
+
+.arch-layer-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f4024;
+  letter-spacing: -0.01em;
+}
+
+.arch-layer-desc {
+  font-size: 0.75rem;
+  color: var(--on-surface-dim);
+  line-height: 1.4;
+}
+
+.arch-elements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.1rem;
+}
+
+.arch-element {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  background: var(--glass-bg);
+  border: 1px solid var(--outline-ghost);
+  color: var(--on-surface-dim);
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* ── Process flow ─────────────────────────────────────────── */
+.arch-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.arch-flow-step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--surface-high);
+  border: 1px solid var(--outline-ghost);
+}
+
+.arch-step-actor {
+  font-weight: 700;
+  color: #0f4024;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.arch-step-action {
+  color: var(--on-surface-bright);
+  flex: 1;
+}
+
+.arch-step-detail {
+  font-size: 0.725rem;
+  color: var(--on-surface-dim);
+  flex-shrink: 0;
+}
+
+/* ── Stats row ────────────────────────────────────────────── */
+.arch-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.arch-stat {
+  background: var(--surface-high);
+  border: 1px solid var(--outline-ghost);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.arch-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f4024;
+  line-height: 1;
+}
+
+.arch-stat span {
+  font-size: 0.6875rem;
+  color: var(--on-surface-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .arch-result-header { flex-direction: column; }
+  .arch-stats { grid-template-columns: repeat(2, 1fr); }
+  .arch-flow-step { flex-wrap: wrap; }
+  .arch-deck { grid-template-columns: 1fr; }
+}
+
+/* ── Slide deck wrapper ─────────────────────────────────── */
+.arch-deck-wrap { display: flex; flex-direction: column; gap: 1rem; }
+
+.arch-deck-header {
+  display: flex; align-items: baseline;
+  justify-content: space-between; gap: 1rem;
+}
+.arch-deck-title {
+  font-family: var(--font-display); font-size: 1.125rem; font-weight: 800;
+  color: var(--on-surface-bright); letter-spacing: -0.03em; margin: 0;
+}
+.arch-deck-meta {
+  font-size: 0.6875rem; color: var(--on-surface-dim);
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── 2-column slide grid ────────────────────────────────── */
+.arch-deck {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+/* ── Individual slide card ──────────────────────────────── */
+.arch-slide {
+  position: relative; aspect-ratio: 16/9;
+  background: var(--glass-bg);
+  border: 1px solid var(--outline-ghost);
+  border-radius: 0.625rem; overflow: hidden;
+  cursor: default;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  display: flex; flex-direction: column;
+}
+.arch-slide:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15,64,36,0.45);
+  box-shadow: 0 8px 24px rgba(15,64,36,0.18);
+}
+
+/* Green top bar (PPTX header) */
+.arch-slide-bar {
+  height: 7px; background: #0f4024; flex-shrink: 0;
+}
+
+/* Slide header row: badge + title */
+.arch-slide-head {
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0.2rem 0.35rem 0.1rem;
+  background: rgba(15,64,36,0.15); flex-shrink: 0;
+}
+.arch-slide-num {
+  font-size: 0.4rem; font-weight: 700; color: #fff;
+  background: #0f4024; padding: 0.1rem 0.3rem;
+  border-radius: 0.2rem; line-height: 1.4; flex-shrink: 0;
+}
+.arch-slide-title {
+  font-size: 0.45rem; font-weight: 700;
+  color: var(--on-surface-bright); letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Slide body content area */
+.arch-slide-body {
+  flex: 1; padding: 0.3rem 0.4rem; overflow: hidden;
+  display: flex; flex-direction: column; gap: 0.15rem;
+}
+
+/* Cover slide special */
+.arch-slide-cover {
+  background: var(--surface-low);
+  align-items: center; justify-content: center;
+  text-align: center; gap: 0.1rem;
+}
+.arch-slide-cover-title {
+  font-size: 0.6rem; font-weight: 800; color: #4ade80;
+  line-height: 1.2; font-family: var(--font-display);
+  max-width: 90%; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.arch-slide-cover-sub {
+  font-size: 0.4rem; color: var(--on-surface-dim);
+}
+
+/* Thank you slide */
+.arch-slide-thankyou {
+  background: #0f4024; align-items: center; justify-content: center;
+}
+.arch-slide-ty-text {
+  font-size: 0.75rem; font-weight: 800; color: #fff;
+  font-family: var(--font-display);
+}
+
+/* Summary text */
+.arch-slide-text {
+  font-size: 0.42rem; color: var(--on-surface); line-height: 1.5;
+  overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 5; -webkit-box-orient: vertical;
+}
+
+/* Mini layer band (slide 3) */
+.arch-mini-band {
+  display: flex; align-items: center; gap: 0.2rem;
+  border-radius: 0.15rem; padding: 0.08rem 0.2rem; flex-shrink: 0;
+}
+.arch-mini-band-label {
+  font-size: 0.38rem; font-weight: 700; color: #0f4024;
+  white-space: nowrap; flex-shrink: 0;
+}
+.arch-mini-dots {
+  display: flex; flex-wrap: wrap; gap: 0.1rem; overflow: hidden; flex: 1;
+}
+.arch-mini-dot {
+  font-size: 0.35rem; background: rgba(255,255,255,0.7);
+  border-radius: 0.1rem; padding: 0.05rem 0.15rem;
+  color: #23221f; white-space: nowrap;
+  max-width: 2rem; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Mini table row (components / integrations) */
+.arch-mini-row {
+  display: flex; align-items: center; gap: 0.2rem;
+  padding: 0.08rem 0; border-bottom: 1px solid var(--outline-ghost);
+}
+.arch-mini-row:last-child { border-bottom: none; }
+.arch-mini-row-name { font-size: 0.4rem; color: var(--on-surface-bright); flex: 1; font-weight: 600; }
+.arch-mini-row-tag {
+  font-size: 0.35rem; background: rgba(15,64,36,0.2); color: #4ade80;
+  padding: 0.05rem 0.2rem; border-radius: 0.15rem; white-space: nowrap;
+}
+
+/* Tech box (slide 6) */
+.arch-mini-tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem; }
+.arch-mini-tech {
+  background: var(--surface-high); border-radius: 0.15rem;
+  padding: 0.1rem 0.2rem;
+}
+.arch-mini-tech-cat { font-size: 0.38rem; font-weight: 700; color: #4ade80; }
+.arch-mini-tech-count { font-size: 0.35rem; color: var(--on-surface-dim); }
+
+/* Process flow step (slide 7) */
+.arch-mini-step {
+  display: flex; align-items: flex-start; gap: 0.15rem;
+}
+.arch-mini-step-num {
+  font-size: 0.38rem; font-weight: 700; color: #fff;
+  background: #0f4024; padding: 0.05rem 0.15rem;
+  border-radius: 0.1rem; flex-shrink: 0; line-height: 1.5;
+}
+.arch-mini-step-text { font-size: 0.38rem; color: var(--on-surface); line-height: 1.4; }
+
+/* Export button full width */
+.arch-export-full {
+  width: 100%;
+  margin-top: 0.25rem;
+}

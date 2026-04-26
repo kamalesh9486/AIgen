@@ -1,0 +1,308 @@
+/* ============================================================
+   BRDgen — Launch Screen
+   ============================================================ */
+
+/* ── Container ── */
+.launch {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Exit: slide up to reveal app */
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.launch-exit {
+  transform: translateY(-100vh);
+}
+
+/* ── Ambient glows ── */
+.launch-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(160px);
+}
+
+.launch-glow-1 {
+  width: 800px;
+  height: 800px;
+  background: var(--primary);
+  top: -300px;
+  left: -300px;
+  opacity: 0.12;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.launch-glow-2 {
+  width: 600px;
+  height: 600px;
+  background: var(--secondary);
+  bottom: -250px;
+  right: -200px;
+  opacity: 0.08;
+  animation: glow-pulse 4s ease-in-out infinite 1s;
+}
+
+.launch-glow-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--primary);
+  top: 55%;
+  left: 55%;
+  opacity: 0.05;
+  animation: glow-pulse 5s ease-in-out infinite 0.5s;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1);    opacity: inherit; }
+  50%       { transform: scale(1.1); opacity: 0.15; }
+}
+
+/* ── Subtle editorial grid ── */
+.launch-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(204, 189, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 189, 255, 0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+  pointer-events: none;
+  animation: grid-in 1.2s var(--ease) 0.1s both;
+}
+
+@keyframes grid-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Centre body ── */
+.launch-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Icon ── */
+.launch-icon-wrap {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  animation: icon-in 0.7s var(--ease) 0.15s both;
+}
+
+@keyframes icon-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Outer pulsing rings */
+.launch-icon-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(204, 189, 255, 0.15);
+  animation: ring-pulse 2.4s ease-in-out infinite;
+}
+
+.launch-icon-ring-2 {
+  inset: -24px;
+  border-radius: 1.875rem;
+  animation: ring-pulse 2.4s ease-in-out infinite 0.4s;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 0.15; transform: scale(1.04); }
+}
+
+/* The icon box */
+.launch-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-action);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0b1326;
+  letter-spacing: -0.04em;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 60px rgba(204, 189, 255, 0.3), 0 20px 40px rgba(0, 0, 0, 0.4);
+
+  /* Slow continuous shimmer */
+  animation: icon-shimmer 3s ease-in-out infinite 1s;
+}
+
+@keyframes icon-shimmer {
+  0%, 100% { box-shadow: 0 0 60px rgba(204, 189, 255, 0.3), 0 20px 40px rgba(0,0,0,0.4); }
+  50%       { box-shadow: 0 0 80px rgba(204, 189, 255, 0.5), 0 20px 40px rgba(0,0,0,0.4); }
+}
+
+/* Orbiting cyan dot */
+.launch-orbit-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--secondary);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  margin-top: -4.5px;
+  margin-left: -4.5px;
+  z-index: 3;
+  box-shadow: 0 0 12px var(--secondary);
+  animation: orbit-launch 2.2s linear infinite 0.8s;
+}
+
+@keyframes orbit-launch {
+  0%   { transform: rotate(0deg)   translateX(52px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(52px) rotate(-360deg); }
+}
+
+/* ── Brand name ── */
+.launch-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--on-surface-bright);
+  line-height: 1;
+  margin-bottom: 0.875rem;
+  animation: name-in 0.8s var(--ease) 0.4s both;
+}
+
+.launch-name em {
+  font-style: normal;
+  background: var(--gradient-action);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes name-in {
+  from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+}
+
+/* ── Tagline ── */
+.launch-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 2vw, 1.0625rem);
+  font-weight: 400;
+  color: var(--on-surface-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  animation: fade-up 0.7s var(--ease) 0.7s both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Separator ── */
+.launch-sep {
+  width: 48px;
+  height: 1px;
+  background: var(--outline-ghost);
+  margin-bottom: 1.75rem;
+  animation: sep-in 0.5s var(--ease) 1s both;
+}
+
+@keyframes sep-in {
+  from { opacity: 0; width: 0; }
+  to   { opacity: 1; width: 48px; }
+}
+
+/* ── Powered by ── */
+.launch-powered {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fade-up 0.6s var(--ease) 1.2s both;
+}
+
+.launch-powered-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--on-surface-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.launch-powered-stack {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.launch-chip {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.launch-chip.groq {
+  background: var(--secondary-container);
+  color: var(--secondary);
+}
+
+.launch-chip.llama {
+  background: var(--primary-container);
+  color: var(--primary);
+}
+
+.launch-times {
+  font-size: 0.6875rem;
+  color: var(--on-surface-dim);
+  opacity: 0.6;
+}
+
+/* ── Progress bar ── */
+.launch-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(204, 189, 255, 0.06);
+}
+
+.launch-progress-fill {
+  height: 100%;
+  background: var(--gradient-action);
+  width: 0%;
+  /* Fills over 2.6s then pauses — matches the 2.8s exit trigger */
+  animation: progress-fill 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+  box-shadow: 0 0 8px rgba(204, 189, 255, 0.4);
+}
+
+@keyframes progress-fill {
+  0%   { width: 0%; }
+  85%  { width: 92%; }
+  100% { width: 100%; }
+}

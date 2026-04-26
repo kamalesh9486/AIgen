@@ -1,0 +1,234 @@
+/* ============================================================
+   TestCasePage — Test Case Generator Styles
+   ============================================================ */
+
+/* TC brand icon — cyan gradient */
+.tc-brand-icon {
+  background: linear-gradient(135deg, var(--secondary), #00b0d0) !important;
+  font-size: 0.875rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* TC badge */
+.tc-badge {
+  background: var(--secondary-container) !important;
+  color: var(--secondary) !important;
+}
+
+.tc-badge-dot {
+  background: var(--secondary) !important;
+}
+
+/* === Generate button — cyan theme === */
+.tc-generate-btn {
+  background: linear-gradient(135deg, #00e5ff, #00b0d0) !important;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.25) !important;
+}
+
+.tc-generate-btn:hover:not(:disabled) {
+  box-shadow: 0 0 45px rgba(0, 229, 255, 0.4) !important;
+}
+
+/* === Loading — cyan theme === */
+.tc-loading-ring {
+  border-color: rgba(0, 229, 255, 0.2) !important;
+}
+
+.tc-loading-core {
+  background: linear-gradient(135deg, #00e5ff, #00b0d0) !important;
+}
+
+.tc-loading-dot {
+  background: var(--primary) !important;
+}
+
+/* === Empty state glyph === */
+.tc-empty-glyph {
+  color: var(--secondary) !important;
+}
+
+/* === Output toolbar summary === */
+.tc-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.tc-count-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--secondary-container);
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.tc-parse-error-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--error);
+  background: var(--error-container);
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+}
+
+/* === Export button === */
+.tc-export-btn {
+  background: linear-gradient(135deg, #00e5ff, #00b0d0) !important;
+  border-color: transparent !important;
+  color: #0b1326 !important;
+  font-weight: 700 !important;
+}
+
+.tc-export-btn:hover:not(:disabled) {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3) !important;
+  color: #0b1326 !important;
+}
+
+.tc-export-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.tc-spinner {
+  border-color: rgba(11, 19, 38, 0.25) !important;
+  border-top-color: #0b1326 !important;
+}
+
+/* === Parse error fallback === */
+.tc-parse-error-wrap {
+  margin-top: 1rem;
+}
+
+/* === Meta info grid === */
+.tc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .tc-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tc-meta-item {
+  background: var(--surface-high);
+  border: 1px solid var(--outline-ghost);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tc-meta-label {
+  font-family: var(--font-display);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary-dim);
+}
+
+.tc-meta-value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface-bright);
+  line-height: 1.4;
+}
+
+/* === Test case table === */
+.tc-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--outline-ghost);
+  margin-top: 0.5rem;
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-highest) transparent;
+}
+
+.tc-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+.tc-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tc-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--surface-highest);
+  border-radius: 3px;
+}
+
+.tc-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.tc-table thead tr {
+  background: rgba(31, 78, 121, 0.85);
+}
+
+.tc-table th {
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.625rem;
+  text-align: left;
+  padding: 0.75rem 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.tc-table th:last-child {
+  border-right: none;
+}
+
+.tc-table tbody tr {
+  border-top: 1px solid var(--outline-ghost);
+  transition: background 0.15s;
+}
+
+.tc-table tbody tr:nth-child(even) td {
+  background: rgba(0, 229, 255, 0.03);
+}
+
+.tc-table tbody tr:hover td {
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.tc-table td {
+  padding: 0.625rem 0.875rem;
+  color: var(--on-surface);
+  vertical-align: top;
+  border-right: 1px solid var(--outline-ghost);
+  line-height: 1.55;
+}
+
+.tc-table td:last-child {
+  border-right: none;
+}
+
+.tc-id-cell {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--secondary) !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tc-steps-cell {
+  white-space: pre-line;
+  min-width: 200px;
+}
